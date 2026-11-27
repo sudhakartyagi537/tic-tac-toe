@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101426"><title>Tic Tac Toe</title>
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+<main class="app">
+<header><div class="logo"><span>✕<i>○</i></span><b>TIC TAC TOE<small>THE CLASSIC, REIMAGINED</small></b></div><span class="offline">● OFFLINE GAME</span></header>
+<section class="hero"><p> A LITTLE FRIENDLY COMPETITION</p><h1>Make your <em>move.</em></h1><small>Three in a row. One winner. Endless rematches.</small></section>
+<div class="layout">
+<aside class="panel settings">
+<p class="eyebrow">GAME SETUP</p><h2>Choose your mode</h2>
+<div class="modes"><button id="friendMode" class="mode active" aria-pressed="true">♟♟ <span><b>2 Players</b><small>Same device</small></span></button><button id="computerMode" class="mode" aria-pressed="false">⌘ <span><b>Vs Computer</b><small>Challenge AI</small></span></button></div>
+<div id="difficultyField" hidden><label for="difficulty">COMPUTER DIFFICULTY</label><select id="difficulty"><option value="easy">Easy · Casual</option><option value="medium" selected>Medium · Thinks ahead</option><option value="hard">Hard · Unbeatable</option></select></div>
+<hr><div class="player"><span class="symbol x">X</span><div><b id="xLabel">Player X</b><small>Goes first</small></div><strong id="xTurnTag">YOUR TURN</strong></div>
+<div class="player"><span class="symbol o">O</span><div><b id="oLabel">Player O</b><small id="oDescription">Second move</small></div><strong id="oTurnTag">WAITING</strong></div>
+<hr><div class="score-title"><b>Match score</b><button id="resetScores" class="link">Reset scores</button></div>
+<div class="scores"><div><small id="scoreXLabel">PLAYER X</small><b id="scoreX">0</b></div><div><small>DRAWS</small><b id="scoreDraw">0</b></div><div><small id="scoreOLabel">PLAYER O</small><b id="scoreO">0</b></div></div>
+</aside>
+<section class="panel game">
+<div class="gamehead"><div><p class="eyebrow">CURRENT ROUND</p><h2 id="roundTitle">Round 1</h2></div><span id="roundBadge">X STARTS</span></div>
+<div class="turn"><span id="bannerSymbol" class="symbol x">X</span><div><b id="turnTitle">Player X's turn</b><small id="turnSubtitle">Choose an empty square</small></div></div>
+<div class="board" id="board" aria-label="Tic tac toe board">
+<button class="cell" data-index="0" aria-label="Top left, empty"></button><button class="cell" data-index="1" aria-label="Top middle, empty"></button><button class="cell" data-index="2" aria-label="Top right, empty"></button>
+<button class="cell" data-index="3" aria-label="Middle left, empty"></button><button class="cell" data-index="4" aria-label="Center, empty"></button><button class="cell" data-index="5" aria-label="Middle right, empty"></button>
+<button class="cell" data-index="6" aria-label="Bottom left, empty"></button><button class="cell" data-index="7" aria-label="Bottom middle, empty"></button><button class="cell" data-index="8" aria-label="Bottom right, empty"></button>
+</div>
+<div class="actions"><button id="newRound" class="primary">↻ &nbsp; New round</button><button id="undoMove" class="secondary" disabled>↶ &nbsp; Undo move</button></div>
+<p class="hint">Tap any square to play. No internet required.</p>
+</section></div>
+<footer>BUILT FOR THE LOVE OF THE GAME <span>✦ &nbsp; PLAY ANYTIME, OFFLINE</span></footer>
+</main>
+<div id="resultOverlay" class="overlay" hidden><section class="result" role="dialog" aria-modal="true"><div id="resultIcon">🏆</div><p class="eyebrow">ROUND COMPLETE</p><h2 id="resultTitle">X wins!</h2><p id="resultMessage">Ready for another round?</p><button id="playAgain" class="primary">Play again →</button><button id="closeResult" class="link">Back to board</button></section></div>
+</body></html>
